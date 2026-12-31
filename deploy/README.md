@@ -52,9 +52,9 @@ Releases use the shared [release-tools](https://github.com/jimgreco/release-tool
 flow, like every other app on the host. Pull requests run
 `.github/workflows/verify.yml`. A push to `main` runs verify, builds the arm64
 image `ghcr.io/jimgreco/yolink-dashboard:<sha>` and releases it with
-`.github/release/server.json`: a verified `pg_dump` of `yolink_dashboard`, then
-only this service is recreated and must report `build == <sha>` from
-`/api/health`, inside the container and at `https://yolink.jim-greco.com/api/health`.
+`.github/release/server.json`: only this service is recreated and must report
+`build == <sha>` from `/api/health` inside the container. There is no
+pre-release `pg_dump` and no public check.
 A failed health check rolls back to the previous image.
 
 The release never changes schema. A future migration is still an owner-approved,
